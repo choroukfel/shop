@@ -388,14 +388,6 @@ class _EnTeteProfil extends StatelessWidget {
                             children: [
                               Icon(Icons.workspace_premium, color: Colors.white, size: 14),
                               SizedBox(width: 4),
-                              Text(
-                                'Membre VIP',
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w800,
-                                ),
-                              ),
                             ],
                           ),
                         ),
