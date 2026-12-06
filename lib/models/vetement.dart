@@ -22,16 +22,32 @@ class Vetement {
   final String description;
 
   factory Vetement.fromMap(String id, Map<String, dynamic> data) {
+    final champs = {
+      for (final entree in data.entries) entree.key.trim().toLowerCase(): entree.value,
+    };
+    Object? lire(List<String> cles) {
+      for (final cle in cles) {
+        if (champs[cle] != null) return champs[cle];
+      }
+      return null;
+    }
+
     return Vetement(
       id: id,
-      titre: lireTexte(data['nom']),
-      categorie: lireTexte(data['categorie']),
-      marque: lireTexte(data['marque']),
-      taille: lireTexte(data['taille']),
-      prix: lireNombre(data['prix']),
-      imageUrl: lireTexte(data['imageUrl']),
-      description: lireTexte(data['description']),
+      titre: lireTexte(lire(['nom', 'titre'])),
+      categorie: _majuscule(lireTexte(lire(['categorie', 'catégorie'])), reste: true),
+      marque: _majuscule(lireTexte(lire(['marque']))),
+      taille: lireTexte(lire(['taille'])),
+      prix: lireNombre(lire(['prix'])),
+      imageUrl: lireTexte(lire(['imageurl', 'image'])),
+      description: lireTexte(lire(['description'])),
     );
+  }
+
+  static String _majuscule(String texte, {bool reste = false}) {
+    if (texte.isEmpty) return texte;
+    final suite = texte.substring(1);
+    return texte[0].toUpperCase() + (reste ? suite.toLowerCase() : suite);
   }
 
   Map<String, dynamic> toMap() {

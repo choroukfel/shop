@@ -3,7 +3,7 @@ double lireNombre(Object? valeur) {
   return double.tryParse(valeur?.toString().replaceAll(',', '.') ?? '') ?? 0;
 }
 
-String lireTexte(Object? valeur) => valeur?.toString() ?? '';
+String lireTexte(Object? valeur) => valeur?.toString().trim() ?? '';
 
 String formaterPrix(double prix) => '${prix.toStringAsFixed(2)} DH';
 

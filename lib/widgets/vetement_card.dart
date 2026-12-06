@@ -68,7 +68,13 @@ class _VetementCardState extends State<VetementCard> {
                               scale: _survol ? 1.08 : 1,
                               duration: const Duration(milliseconds: 400),
                               curve: Curves.easeOutCubic,
-                              child: VetementImage(source: vetement.imageUrl),
+                              child: Padding(
+                                padding: const EdgeInsets.all(10),
+                                child: VetementImage(
+                                  source: vetement.imageUrl,
+                                  fit: BoxFit.contain,
+                                ),
+                              ),
                             ),
                           ),
                           const Positioned.fill(

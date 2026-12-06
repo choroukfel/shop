@@ -113,7 +113,14 @@ class _LigneArticle extends StatelessWidget {
                 decoration: const BoxDecoration(
                   gradient: AppColors.degradeDoux,
                 ),
-                child: VetementImage(source: article.imageUrl, tailleIcone: 32),
+                child: Padding(
+                  padding: const EdgeInsets.all(6),
+                  child: VetementImage(
+                    source: article.imageUrl,
+                    fit: BoxFit.contain,
+                    tailleIcone: 32,
+                  ),
+                ),
               ),
             ),
           ),

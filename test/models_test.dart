@@ -21,6 +21,29 @@ void main() {
       expect(texte.categorie, '');
     });
 
+    test('tolère les erreurs de saisie de la console Firebase', () {
+      final vetement = Vetement.fromMap('c', {
+        'nom ': 'Pull Col V ',
+        'Categorie': 'Pull',
+        'marque ': 'Nike',
+        'Taille ': 'XL\n',
+        'prix ': 299,
+        'image': 'data:image/png;base64,AQID',
+      });
+
+      expect(vetement.titre, 'Pull Col V');
+      expect(vetement.categorie, 'Pull');
+      expect(vetement.marque, 'Nike');
+      expect(vetement.taille, 'XL');
+      expect(vetement.prix, 299);
+      expect(vetement.imageUrl, 'data:image/png;base64,AQID');
+      expect(Vetement.fromMap('d', {'ImageURL': 'https://a.com/b.png'}).imageUrl, 'https://a.com/b.png');
+      final minuscules = Vetement.fromMap('e', {'categorie': 'haut ', 'marque': 'zara'});
+      expect(minuscules.categorie, 'Haut');
+      expect(minuscules.marque, 'Zara');
+      expect(Vetement.fromMap('f', {'marque': "Levi's"}).marque, "Levi's");
+    });
+
     test('toMap puis fromMap conserve les données', () {
       const vetement = Vetement(
         titre: 'Veste',
