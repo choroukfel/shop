@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "892553623044",
+    "project_id": "fashion-store-c887b",
+    "storage_bucket": "fashion-store-c887b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:892553623044:android:98a20397182f936c496751",
+        "android_client_info": {
+          "package_name": "com.example.boutique_vetements"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA2hp8vhTyJvy-zQIjw0Tv2QiO0OzQAtiQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
